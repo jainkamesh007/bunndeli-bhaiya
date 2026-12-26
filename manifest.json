@@ -1,0 +1,19 @@
+{
+  "name": "Bundeli Bhaiya Finance",
+  "short_name": "Bundeli Finance",
+  "description": "Zero-cost offline finance and partner accounting app for Bundeli Bhaiya food cart.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f4f6f9",
+  "theme_color": "#b45309",
+  "icons": [
+    {
+      "src": "icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
