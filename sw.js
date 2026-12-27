@@ -1,22 +1,17 @@
-/**
- * Bundeli Bhaiya Service Worker
- * Provides offline-first caching for the PWA app shell and local assets.
- */
-
-const CACHE_NAME = "bundeli-bhaiya-v1";
+const CACHE_NAME = "bundeli-bhaiya-v2";
 
 const APP_SHELL = [
   "./",
   "./index.html",
   "./manifest.json",
-  "./icons/icon.svg",
-  "./css/app.css",
-  "./js/db.js",
-  "./js/accounting.js",
-  "./js/closing.js",
-  "./js/reports.js",
-  "./js/backup.js",
-  "./js/app.js"
+  "./icon.svg",
+  "./app.css",
+  "./db.js",
+  "./accounting.js",
+  "./closing.js",
+  "./reports.js",
+  "./backup.js",
+  "./app.js"
 ];
 
 const CDN_ASSETS = [
@@ -29,9 +24,7 @@ const CDN_ASSETS = [
 self.addEventListener("install", (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then(async (cache) => {
-      // Cache core app files first
       await cache.addAll(APP_SHELL);
-      // Try caching CDN files; do not fail install if one CDN request fails
       await Promise.allSettled(
         CDN_ASSETS.map((url) =>
           fetch(url, { mode: "cors" }).then((resp) => {
@@ -61,7 +54,6 @@ self.addEventListener("fetch", (event) => {
   const req = event.request;
   if (req.method !== "GET") return;
 
-  // Navigation requests: network first with cached index.html fallback
   if (req.mode === "navigate") {
     event.respondWith(
       fetch(req)
@@ -75,7 +67,6 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // App assets & CDN files: cache first, update cache in background if online
   event.respondWith(
     caches.match(req).then((cached) => {
       const fetchPromise = fetch(req)
