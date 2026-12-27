@@ -7,12 +7,12 @@
   <title>Bundeli Bhaiya Finance</title>
 
   <link rel="manifest" href="manifest.json">
-  <link rel="icon" type="image/svg+xml" href="icons/icon.svg">
-  <link rel="apple-touch-icon" href="icons/icon.svg">
+  <link rel="icon" type="image/svg+xml" href="icon.svg">
+  <link rel="apple-touch-icon" href="icon.svg">
 
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-  <link href="css/app.css" rel="stylesheet">
+  <link href="app.css" rel="stylesheet">
 </head>
 <body>
 
@@ -40,36 +40,7 @@
     </div>
 
     <!-- SCREEN 1: HOME DASHBOARD -->
-    <<!-- JSON Backup & Restore Card -->
-      <div class="fin-card">
-        <h6 class="fw-bold small mb-2"><i class="bi bi-cloud-download me-1 text-warning"></i> Data Backup &amp; Restore</h6>
-        <p class="text-muted small mb-2" id="lastBackupDetail">Checking backup status...</p>
-
-        <div class="d-grid gap-2 mb-2">
-          <button type="button" class="btn btn-warning btn-lg-touch" id="exportJsonBackupBtn">
-            <i class="bi bi-download me-1"></i> Export Full JSON Backup
-          </button>
-        </div>
-
-        <div class="border-top pt-2 mt-2">
-          <label class="form-label small fw-bold mb-1">Restore from JSON Backup File</label>
-          <input type="file" class="form-control form-control-sm mb-2" id="importBackupFile" accept=".json,application/json">
-          <button type="button" class="btn btn-outline-primary btn-sm w-100 fw-bold" id="importJsonBackupBtn">
-            <i class="bi bi-upload me-1"></i> Validate &amp; Restore Backup
-          </button>
-        </div>
-
-        <div class="border-top pt-2 mt-3 owner-only">
-          <button type="button" class="btn btn-outline-danger btn-sm w-100" id="clearDbTestBtn">
-            <i class="bi bi-trash me-1"></i> Clear Local Data (Owner Only - Export First)
-          </button>
-        </div>
-      </div>
-
-      <!-- Single-device notice -->
-      <div class="alert alert-warning small mb-0">
-        <strong>Single-Device Storage Notice:</strong> Data is saved only on this phone in IndexedDB. It does not automatically sync across different phones. Share your exported <code>.json</code> backup file to Google Drive or another phone for safekeeping.
-      </div>>
+    <section id="screen-home" class="app-screen active">
       <div class="quick-grid mb-3">
         <button class="quick-btn income" data-jump="add" data-preset="BUSINESS_INCOME">
           <i class="bi bi-plus-circle-fill"></i> Add Sale
@@ -132,7 +103,7 @@
         </div>
       </div>
 
-      <!-- Monthly Summary (Owner & Partner Only) -->
+      <!-- Monthly Summary -->
       <div class="fin-card owner-partner-only">
         <div class="metric-label mb-2">This Month (Business Only)</div>
         <div class="row g-2 text-center">
@@ -151,7 +122,7 @@
         </div>
       </div>
 
-      <!-- Partner Reimbursements (Owner & Partner Only) -->
+      <!-- Partner Reimbursements -->
       <div class="fin-card owner-partner-only">
         <div class="d-flex justify-content-between align-items-center mb-2">
           <span class="metric-label">Outstanding Partner Reimbursements</span>
@@ -188,11 +159,10 @@
       </div>
     </section>
 
-    <!-- SCREEN 2: ADD ENTRY (LIVE FORM) -->
+    <!-- SCREEN 2: ADD ENTRY -->
     <section id="screen-add" class="app-screen">
       <div class="fin-card">
         <h6 class="fw-bold mb-3"><i class="bi bi-plus-square me-1 text-warning"></i> Record Transaction</h6>
-
         <form id="txnForm" autocomplete="off">
           <input type="hidden" id="idempotencyKey">
 
@@ -282,7 +252,7 @@
       </div>
     </section>
 
-    <!-- SCREEN 3: TRANSACTIONS HISTORY (LIVE) -->
+    <!-- SCREEN 3: TRANSACTIONS HISTORY -->
     <section id="screen-transactions" class="app-screen">
       <div class="fin-card">
         <div class="d-flex justify-content-between align-items-center mb-2">
@@ -323,9 +293,8 @@
       </div>
     </section>
 
-    <!-- SCREEN 4: PARTNERS (LIVE REIMBURSEMENT & SETTLEMENT LEDGER) -->
+    <!-- SCREEN 4: PARTNERS -->
     <section id="screen-partners" class="app-screen">
-      <!-- Total Business Liability Card -->
       <div class="fin-card">
         <div class="metric-label mb-2">Partner Financial Position</div>
         <div class="row g-2 text-center mb-2">
@@ -350,15 +319,10 @@
         </div>
       </div>
 
-      <!-- Partner Selector -->
       <div class="fin-card">
         <div class="btn-group w-100 mb-3" role="group">
-          <button type="button" class="btn btn-warning fw-bold active" id="tabPartnerSudhanshu" data-partner="PARTNER">
-            Sudhanshu
-          </button>
-          <button type="button" class="btn btn-outline-warning fw-bold" id="tabPartnerKamesh" data-partner="OWNER">
-            Kamesh
-          </button>
+          <button type="button" class="btn btn-warning fw-bold active" id="tabPartnerSudhanshu" data-partner="PARTNER">Sudhanshu</button>
+          <button type="button" class="btn btn-outline-warning fw-bold" id="tabPartnerKamesh" data-partner="OWNER">Kamesh</button>
         </div>
 
         <div class="d-flex justify-content-between small mb-3 px-1">
@@ -367,7 +331,6 @@
           <span>Due: <strong class="text-warning" id="selPartnerDue">₹0</strong></span>
         </div>
 
-        <!-- Open Claims Allocation Form -->
         <form id="settlementForm">
           <h6 class="fw-bold small mb-2">Open Claims (Allocate Settlement Amounts)</h6>
           <div id="openClaimsContainer" class="mb-3">
@@ -379,7 +342,6 @@
               <span class="small fw-bold">Total Payout Selected:</span>
               <span class="fw-bold fs-5 text-profit" id="settlementTotalPreview">₹0</span>
             </div>
-
             <div class="row g-2 mb-2">
               <div class="col-6">
                 <label class="form-label small fw-bold mb-1">Pay From Account</label>
@@ -394,7 +356,6 @@
                 </select>
               </div>
             </div>
-
             <div class="row g-2 mb-2">
               <div class="col-6">
                 <label class="form-label small fw-bold mb-1">Settlement Date</label>
@@ -405,7 +366,6 @@
                 <input type="text" class="form-control form-control-sm" id="settleNotes" placeholder="e.g. Partial payout">
               </div>
             </div>
-
             <button type="submit" class="btn btn-warning btn-lg-touch w-100 mt-1">
               <i class="bi bi-check-circle me-1"></i> Record Settlement
             </button>
@@ -413,18 +373,14 @@
         </form>
       </div>
 
-      <!-- Settlement History -->
       <div class="fin-card">
         <h6 class="fw-bold small mb-2">Settlement History (Claim Breakdown)</h6>
-        <div id="settlementHistoryContainer" class="text-muted small py-2 text-center">
-          No settlements recorded yet.
-        </div>
+        <div id="settlementHistoryContainer" class="text-muted small py-2 text-center">No settlements recorded yet.</div>
       </div>
     </section>
 
-    <!-- SCREEN 5: REPORTS, CHARTS, CSV EXPORT & AUDIT LOG -->
+    <!-- SCREEN 5: REPORTS -->
     <section id="screen-reports" class="app-screen">
-      <!-- Month Picker & CSV Export -->
       <div class="fin-card">
         <div class="d-flex justify-content-between align-items-center mb-2">
           <h6 class="fw-bold mb-0"><i class="bi bi-bar-chart-line me-1 text-warning"></i> Financial Reports</h6>
@@ -440,7 +396,6 @@
         </div>
       </div>
 
-      <!-- Monthly Operating P&L -->
       <div class="fin-card">
         <div class="metric-label mb-2">Monthly Operating Profit &amp; Loss (Business Only)</div>
         <div class="row g-2 text-center mb-2">
@@ -464,7 +419,6 @@
         </div>
       </div>
 
-      <!-- Charts -->
       <div class="fin-card">
         <div class="metric-label mb-2">Income vs Expense Overview</div>
         <div id="chartsOfflineNotice" class="alert alert-light border small d-none mb-2">
@@ -478,13 +432,11 @@
         <canvas id="chartCategory" height="200"></canvas>
       </div>
 
-      <!-- Category-Wise Business Expenses -->
       <div class="fin-card">
         <div class="metric-label mb-2">Category-Wise Business Expenses</div>
         <div id="repCategoryList"></div>
       </div>
 
-      <!-- Partner Reimbursement Statement -->
       <div class="fin-card">
         <div class="metric-label mb-2">Partner Reimbursement Statement (All-Time)</div>
         <div class="table-responsive">
@@ -502,7 +454,6 @@
         </div>
       </div>
 
-      <!-- Cash Flow & Financing (Excluded from P&L) -->
       <div class="fin-card">
         <div class="metric-label mb-2">Cash Flow &amp; Financing (Excluded from P&amp;L)</div>
         <div class="d-flex justify-content-between small py-1 border-bottom">
@@ -523,7 +474,6 @@
         </div>
       </div>
 
-      <!-- Separate Personal Expense Report -->
       <div class="fin-card owner-only">
         <div class="d-flex justify-content-between align-items-center mb-2">
           <span class="metric-label">Personal Expenses (Excluded from Profit)</span>
@@ -532,16 +482,14 @@
         <div id="repPersonalList"></div>
       </div>
 
-      <!-- Append-Only Audit Log Viewer -->
       <div class="fin-card">
         <div class="metric-label mb-2">Audit Log (Permanent History)</div>
         <div id="repAuditList" style="max-height: 280px; overflow-y: auto;"></div>
       </div>
     </section>
 
-    <!-- SCREEN 6: SETTINGS & DAILY CASH CLOSING -->
+    <!-- SCREEN 6: SETTINGS, CASH CLOSING & BACKUP -->
     <section id="screen-settings" class="app-screen">
-      <!-- Daily Cash Closing Card -->
       <div class="fin-card">
         <div class="d-flex justify-content-between align-items-center mb-2">
           <h6 class="fw-bold mb-0"><i class="bi bi-cash-stack me-1 text-warning"></i> Daily Cash Closing</h6>
@@ -561,34 +509,13 @@
           </div>
 
           <div class="bg-light rounded-3 p-2 mb-2 small">
-            <div class="d-flex justify-content-between">
-              <span>+ Cash Sales</span>
-              <strong class="text-profit" id="clsCashSales">₹0</strong>
-            </div>
-            <div class="d-flex justify-content-between">
-              <span>+ Other Cash Received</span>
-              <strong id="clsOtherCashIn">₹0</strong>
-            </div>
-            <div class="d-flex justify-content-between">
-              <span>− Cash Expenses</span>
-              <strong class="text-loss" id="clsCashExpenses">₹0</strong>
-            </div>
-            <div class="d-flex justify-content-between">
-              <span>− Staff Cash Payments</span>
-              <strong class="text-loss" id="clsStaffCash">₹0</strong>
-            </div>
-            <div class="d-flex justify-content-between">
-              <span>− Partner / Other Cash Out</span>
-              <strong class="text-loss" id="clsOtherCashOut">₹0</strong>
-            </div>
-            <div class="d-flex justify-content-between border-top pt-1 mt-1">
-              <span class="fw-bold">Expected Closing Cash</span>
-              <strong class="fs-6" id="clsExpectedCash">₹0</strong>
-            </div>
-            <div class="d-flex justify-content-between text-muted mt-1" style="font-size:0.75rem;">
-              <span>UPI Sales (excluded from cash box)</span>
-              <span id="clsUpiSales">₹0</span>
-            </div>
+            <div class="d-flex justify-content-between"><span>+ Cash Sales</span><strong class="text-profit" id="clsCashSales">₹0</strong></div>
+            <div class="d-flex justify-content-between"><span>+ Other Cash Received</span><strong id="clsOtherCashIn">₹0</strong></div>
+            <div class="d-flex justify-content-between"><span>− Cash Expenses</span><strong class="text-loss" id="clsCashExpenses">₹0</strong></div>
+            <div class="d-flex justify-content-between"><span>− Staff Cash Payments</span><strong class="text-loss" id="clsStaffCash">₹0</strong></div>
+            <div class="d-flex justify-content-between"><span>− Partner / Other Cash Out</span><strong class="text-loss" id="clsOtherCashOut">₹0</strong></div>
+            <div class="d-flex justify-content-between border-top pt-1 mt-1"><span class="fw-bold">Expected Closing Cash</span><strong class="fs-6" id="clsExpectedCash">₹0</strong></div>
+            <div class="d-flex justify-content-between text-muted mt-1" style="font-size:0.75rem;"><span>UPI Sales (excluded from cash box)</span><span id="clsUpiSales">₹0</span></div>
           </div>
 
           <div class="mb-2">
@@ -617,13 +544,11 @@
         </form>
       </div>
 
-      <!-- Recent Closings List -->
       <div class="fin-card">
         <h6 class="fw-bold small mb-2">Recent Daily Closings</h6>
         <div id="recentClosingsList" class="text-muted small py-2 text-center">No closed days yet.</div>
       </div>
 
-      <!-- Approval Threshold Setting (Owner Only) -->
       <div class="fin-card owner-only">
         <h6 class="fw-bold small mb-2"><i class="bi bi-sliders me-1 text-warning"></i> Expense Approval Limit</h6>
         <form id="thresholdForm" class="d-flex gap-2">
@@ -636,40 +561,43 @@
         <div class="form-text small">Expenses above this amount by Partner or Manager stay Pending until Owner approves.</div>
       </div>
 
-      <!-- Single-device notice -->
-      <div class="alert alert-warning small mb-0">
-        <strong>Single-Device Storage Notice:</strong> Data is saved only on this phone in IndexedDB. JSON backup/restore and offline Service Worker come in <strong>Phase 7</strong>.
+      <div class="fin-card">
+        <h6 class="fw-bold small mb-2"><i class="bi bi-cloud-download me-1 text-warning"></i> Data Backup &amp; Restore</h6>
+        <p class="text-muted small mb-2" id="lastBackupDetail">Checking backup status...</p>
+        <div class="d-grid gap-2 mb-2">
+          <button type="button" class="btn btn-warning btn-lg-touch" id="exportJsonBackupBtn">
+            <i class="bi bi-download me-1"></i> Export Full JSON Backup
+          </button>
+        </div>
+        <div class="border-top pt-2 mt-2">
+          <label class="form-label small fw-bold mb-1">Restore from JSON Backup File</label>
+          <input type="file" class="form-control form-control-sm mb-2" id="importBackupFile" accept=".json,application/json">
+          <button type="button" class="btn btn-outline-primary btn-sm w-100 fw-bold" id="importJsonBackupBtn">
+            <i class="bi bi-upload me-1"></i> Validate &amp; Restore Backup
+          </button>
+        </div>
+        <div class="border-top pt-2 mt-3 owner-only">
+          <button type="button" class="btn btn-outline-danger btn-sm w-100" id="clearDbTestBtn">
+            <i class="bi bi-trash me-1"></i> Clear Local Data (Owner Only - Export First)
+          </button>
+        </div>
       </div>
-    </section><!-
+
+      <div class="alert alert-warning small mb-0">
+        <strong>Single-Device Storage Notice:</strong> Data is saved only on this phone in IndexedDB. It does not automatically sync across different phones. Share your exported <code>.json</code> backup file to Google Drive or another phone for safekeeping.
+      </div>
+    </section>
 
   </main>
 
   <!-- Bottom Navigation Bar -->
   <nav class="bottom-nav" aria-label="Primary navigation">
-    <button class="nav-item-btn active" data-screen="home">
-      <i class="bi bi-house-door-fill"></i>
-      <span>Home</span>
-    </button>
-    <button class="nav-item-btn" data-screen="add">
-      <i class="bi bi-plus-circle-fill"></i>
-      <span>Add</span>
-    </button>
-    <button class="nav-item-btn" data-screen="transactions">
-      <i class="bi bi-list-ul"></i>
-      <span>History</span>
-    </button>
-    <button class="nav-item-btn owner-partner-only" data-screen="partners">
-      <i class="bi bi-people-fill"></i>
-      <span>Partners</span>
-    </button>
-    <button class="nav-item-btn owner-partner-only" data-screen="reports">
-      <i class="bi bi-graph-up"></i>
-      <span>Reports</span>
-    </button>
-    <button class="nav-item-btn" data-screen="settings">
-      <i class="bi bi-gear-fill"></i>
-      <span>Settings</span>
-    </button>
+    <button class="nav-item-btn active" data-screen="home"><i class="bi bi-house-door-fill"></i><span>Home</span></button>
+    <button class="nav-item-btn" data-screen="add"><i class="bi bi-plus-circle-fill"></i><span>Add</span></button>
+    <button class="nav-item-btn" data-screen="transactions"><i class="bi bi-list-ul"></i><span>History</span></button>
+    <button class="nav-item-btn owner-partner-only" data-screen="partners"><i class="bi bi-people-fill"></i><span>Partners</span></button>
+    <button class="nav-item-btn owner-partner-only" data-screen="reports"><i class="bi bi-graph-up"></i><span>Reports</span></button>
+    <button class="nav-item-btn" data-screen="settings"><i class="bi bi-gear-fill"></i><span>Settings</span></button>
   </nav>
 
   <!-- Role Switcher Modal -->
@@ -703,11 +631,13 @@
     </div>
   </div>
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
-  <script src="js/db.js"></script>
-  <script src="js/accounting.js"></script>
-  <script src="js/closing.js"></script>
-  <script src="js/reports.js"></script>
-  <script src="js/backup.js"></script>
-  <script src="js/app.js"></script>
+  <script src="db.js"></script>
+  <script src="accounting.js"></script>
+  <script src="closing.js"></script>
+  <script src="reports.js"></script>
+  <script src="backup.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
